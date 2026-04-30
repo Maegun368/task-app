@@ -1,13 +1,13 @@
-[phases.setup]
-nixPkgs = ["php83", "php83Extensions.pdo", "php83Extensions.pdo_pgsql", "php83Extensions.mbstring", "php83Extensions.xml", "php83Extensions.curl", "php83Extensions.tokenizer", "composer"]
+[phases.install]
+cmds = [
+    "composer install --no-dev --optimize-autoloader",
+    "npm install"
+]
 
 [phases.build]
 cmds = [
-    "composer install --no-dev --optimize-autoloader",
-    "php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-    "php artisan key:generate --force",
-    "npm install",
-    "npm run build"
+    "npm run build",
+    "php artisan config:cache"
 ]
 
 [start]
