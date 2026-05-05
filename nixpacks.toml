@@ -1,3 +1,6 @@
+[phases.setup]
+nixPkgs = ["php83", "php83Extensions.pdo_pgsql", "php83Extensions.mbstring", "php83Extensions.xml", "php83Extensions.tokenizer", "php83Extensions.ctype", "php83Extensions.fileinfo", "composer", "nodejs_20", "npm"]
+
 [phases.install]
 cmds = [
     "composer install --no-dev --optimize-autoloader",
@@ -6,8 +9,7 @@ cmds = [
 
 [phases.build]
 cmds = [
-    "npm run build",
-    "php artisan config:cache"
+    "npm run build"
 ]
 
 [start]
